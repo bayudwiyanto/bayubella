@@ -1346,185 +1346,87 @@ body {
 
 
 /* =========================
-   WEDDING GUESTBOOK
+   GUESTBOOK — DEDICATED SECTION
 ========================= */
-.wish-toggle {
-  display: inline-block;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font-family: var(--sans);
-  cursor: pointer;
-  text-align: left;
+.guestbook-section {
+  padding: 88px 28px;
+  background: #f8f9f6;
 }
-
-.wish-toggle:hover,
-.wish-toggle:focus-visible {
-  color: var(--sage-dark);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.guestbook {
+.guestbook-inner {
   width: 100%;
-  max-width: 440px;
-  margin-top: 34px;
-  padding-top: 28px;
-  border-top: 1px solid #dce1dc;
-  text-align: left;
+  max-width: 760px;
+  margin: 0 auto;
 }
-
-.guestbook[hidden] {
-  display: none;
+.guestbook-section .micro { color: var(--sage); }
+.guestbook-section h2 {
+  margin-top: 14px;
+  font-size: clamp(46px, 8vw, 68px);
+  line-height: .98;
 }
-
-.guestbook-heading h3 {
-  margin-top: 8px;
-  color: var(--black);
-  font-family: var(--serif);
-  font-size: 34px;
-  font-weight: 400;
-  line-height: 1.05;
-}
-
-.guestbook-heading > p:last-child {
-  margin-top: 8px;
+.guestbook-section h2 em { color: var(--sage); }
+.guestbook-intro {
+  max-width: 470px;
+  margin-top: 16px;
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.8;
 }
-
 .wish-form {
   display: grid;
-  gap: 9px;
-  margin-top: 22px;
+  gap: 10px;
+  margin-top: 34px;
 }
-
 .wish-form label {
   margin-top: 8px;
   color: var(--sage-dark);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: .1em;
+  letter-spacing: .14em;
   text-transform: uppercase;
 }
-
-.wish-form input,
-.wish-form textarea {
+.wish-form input, .wish-form textarea {
   width: 100%;
-  padding: 12px 13px;
-  border: 1px solid #d8ded8;
+  padding: 15px 16px;
+  border: 1px solid #d9dfd9;
   border-radius: 0;
   outline: none;
-  background: rgba(255,255,255,.58);
+  background: #fff;
   color: var(--black);
-  font: 400 12px/1.6 var(--sans);
+  font: 400 14px/1.6 var(--sans);
 }
-
-.wish-form input:focus,
-.wish-form textarea:focus {
-  border-color: var(--sage);
-  box-shadow: 0 0 0 2px rgba(109,129,115,.12);
-}
-
-.wish-form textarea {
-  min-height: 105px;
-  resize: vertical;
-}
-
+.wish-form input:focus, .wish-form textarea:focus { border-color: var(--sage); }
+.wish-form textarea { min-height: 130px; resize: vertical; }
 .wish-submit {
   justify-self: start;
-  margin-top: 12px;
+  min-width: 180px;
   border: 0;
   cursor: pointer;
-  font-family: var(--sans);
 }
-
-.wish-submit:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.wish-status {
-  min-height: 18px;
-  color: var(--sage-dark);
-  font-size: 10px;
-  line-height: 1.6;
-}
-
+.wish-submit:disabled { opacity: .6; cursor: wait; }
+.wish-status { min-height: 22px; color: var(--sage-dark); font-size: 12px; line-height: 1.6; }
 .wish-list-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 30px;
-  padding-bottom: 12px;
+  gap: 18px;
+  margin-top: 54px;
+  padding-bottom: 18px;
   border-bottom: 1px solid #dce1dc;
 }
-
-.wish-list-heading h4 {
-  color: var(--black);
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 400;
+.wish-list-heading h3 {
+  font: 400 clamp(28px, 5vw, 38px)/1.1 var(--serif);
 }
-
-.wish-list-heading span {
-  color: var(--muted);
-  font-size: 9px;
-  white-space: nowrap;
-}
-
-.wish-list {
-  display: grid;
-  gap: 0;
-}
-
-.wish-card {
-  padding: 17px 0;
-  border-bottom: 1px solid #e2e6e1;
-}
-
-.wish-card h5 {
-  color: var(--sage-dark);
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.wish-card p {
-  margin-top: 7px;
-  color: #505951;
-  font-size: 11px;
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-}
-
-.wish-date {
-  display: block;
-  margin-top: 8px;
-  color: #929a93;
-  font-size: 9px;
-  letter-spacing: .04em;
-}
-
-.wish-empty {
-  padding: 18px 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
+.wish-list-heading span { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.wish-list { display: grid; }
+.wish-card { padding: 20px 0; border-bottom: 1px solid #e1e5e1; }
+.wish-card h4 { color: var(--sage-dark); font-size: 12px; font-weight: 600; }
+.wish-card p { margin-top: 7px; color: #4f5951; font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wish-date { display: block; margin-top: 9px; color: #929a93; font-size: 10px; }
+.wish-empty { padding: 24px 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 @media (max-width: 699px) {
-  .guestbook {
-    margin-top: 28px;
-  }
-
-  .guestbook-heading h3 {
-    font-size: 30px;
-  }
-
-  .wish-card p {
-    font-size: 10px;
-  }
+  .guestbook-section { padding: 70px 22px; }
+  .guestbook-section h2 { font-size: 44px; }
+  .guestbook-intro { font-size: 12px; }
+  .wish-list-heading { margin-top: 42px; }
 }
+

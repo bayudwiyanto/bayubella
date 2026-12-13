@@ -5,14 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Bayu & Bella — 14.03.2027</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Supabase Library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- Main Script -->
-<script src="script.js"></script>
-
+  
 
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap"
@@ -21,6 +17,7 @@
 
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 
 <body>
   <div class="site-shell" id="appShell">
@@ -118,8 +115,10 @@
         </h2>
 
         <p>
-        Assalamualaikum warahmatullahi wabarakatuh, dengan penuh rasa syukur, dan restu dari kedua keluarga, kami mengundang Bapak/Ibu untuk menjadi bagian dari awal perjalanan baru kami bersama.
+        Assalamualaikum warahmatullahi wabarakatuh
+        Dengan penuh rasa syukur, dan restu dari kedua keluarga, kami mengundang Bapak/Ibu untuk menjadi bagian dari awal perjalanan baru kami bersama.
         </p>
+        
 
       </div>
 
@@ -205,9 +204,9 @@
           
         </h2>
 
-        <p class="venue-name">
+        <!-- <p class="venue-name">
           Midtown Hotel Samarinda
-        </p>
+        </p> -->
 
       </div>
 
@@ -380,64 +379,42 @@
             <span>↗</span>
           </a>
 
-          <button
-            id="wishButton"
-            class="text-link wish-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="guestbook"
-          >
-            Leave a wish ↓
-          </button>
-
-          <section class="guestbook" id="guestbook" hidden aria-label="Wedding wishes">
-            <div class="guestbook-heading">
-              <p class="micro">GUESTBOOK</p>
-              <h3>Share your wishes</h3>
-              <p>Tinggalkan doa dan ucapan untuk Bayu &amp; Bella.</p>
-            </div>
-
-            <form id="wishForm" class="wish-form">
-              <label for="wishName">Nama</label>
-              <input
-                id="wishName"
-                name="name"
-                type="text"
-                maxlength="60"
-                autocomplete="name"
-                placeholder="Tulis nama kamu"
-                required
-              >
-
-              <label for="wishMessage">Ucapan</label>
-              <textarea
-                id="wishMessage"
-                name="message"
-                rows="4"
-                maxlength="1000"
-                placeholder="Tuliskan doa dan ucapan..."
-                required
-              ></textarea>
-
-              <button class="dark-button wish-submit" id="wishSubmit" type="submit">
-                Kirim ucapan <span>↗</span>
-              </button>
-              <p class="wish-status" id="wishStatus" role="status" aria-live="polite"></p>
-            </form>
-
-            <div class="wish-list-heading">
-              <h4>Ucapan dari para tamu</h4>
-              <span id="wishCount">0 ucapan</span>
-            </div>
-            <div class="wish-list" id="wishList" aria-live="polite">
-              <p class="wish-empty">Memuat ucapan...</p>
-            </div>
-          </section>
 
         </div>
 
       </div>
 
+    </section>
+
+
+    <!-- GUESTBOOK / LEAVE A WISH -->
+    <section class="guestbook-section" id="guestbook" aria-labelledby="guestbookTitle">
+      <div class="guestbook-inner">
+        <p class="micro">A NOTE FOR THE COUPLE</p>
+        <h2 id="guestbookTitle">Leave a <em>wish.</em></h2>
+        <p class="guestbook-intro">Tuliskan doa dan ucapan terbaik untuk perjalanan baru Bayu &amp; Bella.</p>
+
+        <form id="wishForm" class="wish-form">
+          <label for="wishName">Nama</label>
+          <input id="wishName" name="name" type="text" maxlength="60" placeholder="Nama kamu" autocomplete="name" required>
+
+          <label for="wishMessage">Ucapan</label>
+          <textarea id="wishMessage" name="message" rows="4" maxlength="1000" placeholder="Tuliskan doa dan ucapan..." required></textarea>
+
+          <button class="dark-button wish-submit" id="wishSubmit" type="submit">
+            Kirim ucapan <span aria-hidden="true">↗</span>
+          </button>
+          <p class="wish-status" id="wishStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="wish-list-heading">
+          <h3>Ucapan dari para tamu</h3>
+          <span id="wishCount">Memuat...</span>
+        </div>
+        <div class="wish-list" id="wishList" aria-live="polite">
+          <p class="wish-empty">Memuat ucapan...</p>
+        </div>
+      </div>
     </section>
 
 

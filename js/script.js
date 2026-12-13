@@ -1,14 +1,17 @@
-/* =========================
-   SUPABASE CONFIGURATION
-========================= */
+// The website is initialized through js/main.js (ES modules).
+// Guestbook integration lives in js/guestbook.js.
+document.addEventListener("DOMContentLoaded", () => {
+  const popup = document.getElementById("privacy-popup");
+  const accept = document.getElementById("privacy-accept");
 
-const SUPABASE_URL =
-  "https://wzydlhnqzbkcfkqwlkyks.supabase.co";
+  if (!popup || !accept) return;
 
-const SUPABASE_KEY =
-  "sb_publishable_mx0XNyBJ3r7KD7MK3GNQFA_8bqacEK_";
+  if (localStorage.getItem("privacyNoticeAccepted") === "true") {
+    popup.style.display = "none";
+  }
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+  accept.addEventListener("click", () => {
+    localStorage.setItem("privacyNoticeAccepted", "true");
+    popup.style.display = "none";
+  });
+});

@@ -54,16 +54,6 @@ Music starts only after the visitor taps **Buka Undangan**. The floating control
 Upload the contents of this folder to the repository root and enable GitHub Pages from the intended branch/folder. Use relative asset paths as provided. Test a guest URL after deployment.
 
 
-## Guestbook (Supabase)
+## Guestbook / Leave a Wish
 
-The RSVP button still opens WhatsApp. The **Leave a wish** control now opens a shared guestbook backed by Supabase.
-
-The frontend uses the Supabase project URL and publishable key in `js/guestbook.js`. A publishable key is intended for browser use; never put a `service_role` or secret key in frontend code.
-
-The app expects a `public.wedding_wishes` table with:
-- `id` (uuid, primary key)
-- `name` (text)
-- `message` (text)
-- `created_at` (timestamptz)
-
-Enable Row Level Security. The browser needs anonymous `SELECT` and `INSERT` access only. Do not grant anonymous users `UPDATE`, `DELETE`, or table ownership. Add anti-spam protection (for example, Cloudflare Turnstile plus server-side verification) before broad public promotion.
+The invitation includes a dedicated guestbook section (no separate button required). It uses the Supabase project URL and publishable key in `js/guestbook.js`. The `public.wedding_wishes` table must have RLS enabled with public `SELECT` and `INSERT` policies for `anon` and `authenticated` roles. Never put a Supabase secret/service-role key in frontend code.
