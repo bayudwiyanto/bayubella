@@ -606,7 +606,7 @@ h2 em {
 
 
 /* =========================
-   GIFT + RSVP
+   WEDDING GIFT
 ========================= */
 
 .closing {
@@ -686,50 +686,6 @@ h2 em {
   text-transform: uppercase;
 }
 
-
-/* =========================
-   RSVP
-========================= */
-
-/* =========================
-   RSVP - SPLIT LAYOUT
-========================= */
-
-.rsvp {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 650px;
-  background: var(--sage-light);
-}
-
-.rsvp-image {
-  min-height: 650px;
-  background: url("../assets/images/gallery/RSVP.jpg") center / cover no-repeat;
-}
-
-.rsvp-content {
-  padding: 50px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.rsvp-content h2 {
-  font-size: 58px;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  margin: 18px 0 0;
-}
-
-.rsvp-content > p:not(.micro) {
-  max-width: 300px;
-  margin-top: 55px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
 .dark-button {
   display: inline-flex;
   align-items: center;
@@ -752,31 +708,6 @@ h2 em {
 
 /* MOBILE */
 @media (max-width: 699px) {
-  .rsvp {
-    grid-template-columns: 1fr 1fr;
-    min-height: 580px;
-  }
-
-  .rsvp-image {
-    min-height: 580px;
-  }
-
-  .rsvp-content {
-    padding: 25px 18px;
-  }
-
-  .rsvp-content h2 {
-    font-size: 42px;
-    line-height: 1.08;
-    letter-spacing: -0.04em;
-    margin-top: 14px;
-  }
-
-  .rsvp-content > p:not(.micro) {
-    font-size: 11px;
-    line-height: 1.6;
-    margin-top: 35px;
-  }
 
   .dark-button {
     width: 100%;
@@ -792,55 +723,45 @@ h2 em {
   }
 }
 
-.text-link {
-  margin-top: 22px;
-
-  color: var(--sage);
-
-  font-size: 8px;
-  letter-spacing: .12em;
-
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
 
 /* =========================
    FOOTER
 ========================= */
 
 footer {
-  padding: 75px 25px;
-
+  padding: 40px 25px 30px;
   background: var(--sage-dark);
   color: white;
-
   text-align: center;
 }
 
+footer .micro {
+  margin: 0;
+}
+
 footer h2 {
-  margin: 20px 0;
+  margin: 12px 0;
   font-size: clamp(50px, 13vw, 90px);
+  line-height: 1;
 }
 
 footer h2 i {
   font-size: .55em;
 }
 
-footer > p {
+footer > p:not(.credit) {
+  margin: 12px 0 0;
   font-size: 10px;
   letter-spacing: .12em;
   opacity: .7;
 }
 
 footer .credit {
-  margin-top: 25px;
+  margin: 18px 0 0;
   font-size: 8px;
   letter-spacing: .12em;
   opacity: .55;
 }
-
-
 /* =========================
    MOBILE
 ========================= */
@@ -955,22 +876,6 @@ footer .credit {
 
   /* .gift {
     padding: 70px 20px;
-  } */
-
-
-  /* RSVP */
-
-  .rsvp {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .rsvp-image {
-    min-height: 42vh;
-  }
-
-  .rsvp-content {
-    padding: 65px 20px;
   }
 
 
@@ -1509,10 +1414,6 @@ a.outline-button:hover {
     margin-top: 14px;
 }
 
-#wishForm .form-group {
-    margin-bottom: 8px;
-}
-
 #wishForm label {
     margin-bottom: 5px;
 }
@@ -1528,15 +1429,6 @@ a.outline-button:hover {
 
 #wishSubmit {
     margin-top: 0;
-}
-
-/* Wishes section */
-.wish-section {
-    margin-top: 36px;
-}
-
-.wish-header {
-    margin-bottom: 10px;
 }
 
 .wish-card {
@@ -1849,23 +1741,6 @@ a.outline-button:hover {
     }
 }
 
-/* SAVE THE DATE - COMPACT */
-
-.save-date {
-    padding-top: 45px;
-    padding-bottom: 35px;
-}
-
-/* Heading */
-.save-date .section-heading {
-    margin-bottom: 28px;
-}
-
-.save-date .section-heading h2 {
-    line-height: 1.05;
-    margin-bottom: 0;
-}
-
 /* Event items */
 .event {
     padding-top: 22px;
@@ -1892,11 +1767,6 @@ a.outline-button {
     margin-bottom: 0;
     padding: 16px 24px;
     min-width: 250px;
-}
-
-/* Space before next section */
-.save-date + section {
-    margin-top: 0;
 }
 /* EVENTS - COMPACT SPACING */
 .events {
@@ -2040,122 +1910,257 @@ a.outline-button {
     margin-top: 4px !important;
 }
 
-/* FORCE RSVP SPLIT ON MOBILE */
-@media (max-width: 699px) {
-  .closing .rsvp {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    min-height: 580px;
-  }
-
-  .closing .rsvp-image {
-    display: block !important;
-    width: 100%;
-    height: 100%;
-    min-height: 580px;
-  }
-
-  .closing .rsvp-content {
-    padding: 25px 16px !important;
-    min-width: 0;
-    justify-content: center;
-  }
-
-  .closing .rsvp-content h2 {
-    font-size: 36px !important;
-    line-height: 1.08;
-    overflow-wrap: normal;
-  }
-
-  .closing .rsvp-content > p:not(.micro) {
-    font-size: 10px;
-    line-height: 1.6;
-    margin-top: 28px;
-  }
-
-  .closing .rsvp-content .dark-button {
-    width: 100%;
-    min-width: 0;
-    padding: 13px 10px;
-    font-size: 8px;
-  }
-}
-/* RSVP DIALOG */
-.rsvp-dialog {
-  width: min(90%, 420px);
-  max-height: 90vh;
-  overflow-y: auto;
-  border: none;
-  padding: 35px 28px;
-  background: #f5f6f2;
-  color: var(--text);
-}
-
-.rsvp-dialog::backdrop {
-  background: rgba(20, 30, 25, .65);
-  backdrop-filter: blur(3px);
-}
-
-.rsvp-dialog form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.rsvp-dialog h2 {
-  font-family: var(--serif);
-  font-size: 34px;
-  line-height: 1.1;
-  margin: 8px 0;
-}
-
-.rsvp-dialog .rsvp-desc {
-  color: var(--muted);
+/* Consistent paragraph typography */
+.couple-intro .greeting,
+.story-content p {
+  font-family: var(--sans);
   font-size: 12px;
-  margin-bottom: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+/* =========================
+   GALLERY - PORTRAIT 2:3
+========================= */
+
+.gallery-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.rsvp-dialog label {
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  margin-top: 8px;
-}
-
-.rsvp-dialog input,
-.rsvp-dialog select,
-.rsvp-dialog textarea {
+.gallery-item {
   width: 100%;
-  padding: 13px;
-  border: 1px solid #d4dad5;
-  background: white;
-  font: inherit;
-  font-size: 13px;
-  color: #333;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  display: block;
+  cursor: pointer;
 }
 
-.rsvp-dialog textarea {
-  min-height: 90px;
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================
+   GUESTBOOK — DEDICATED SECTION
+========================= */
+
+.guestbook-section {
+  padding: 88px 28px;
+  background: #f8f9f6;
+}
+
+.guestbook-inner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.guestbook-section .micro {
+  color: var(--sage);
+}
+
+.guestbook-section h2 {
+  margin-top: 14px;
+  font-size: clamp(46px, 8vw, 68px);
+  line-height: .98;
+}
+
+.guestbook-section h2 em {
+  color: var(--sage);
+}
+
+.guestbook-intro {
+  max-width: 470px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Guestbook Form */
+
+.wish-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wish-form label {
+  margin-top: 8px;
+  margin-bottom: 5px;
+  color: var(--sage-dark);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.wish-form input,
+.wish-form select,
+.wish-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d9dfd9;
+  border-radius: 0;
+  outline: none;
+  background: #fff;
+  color: var(--black);
+  font: 400 14px/1.6 var(--sans);
+}
+
+.wish-form input:focus,
+.wish-form select:focus,
+.wish-form textarea:focus {
+  border-color: var(--sage);
+}
+
+.wish-form textarea {
+  min-height: 85px;
   resize: vertical;
 }
 
-.rsvp-dialog .dark-button {
-  border: none;
+.wish-submit {
+  justify-self: start;
+  min-width: 180px;
+  border: 0;
   cursor: pointer;
-  justify-content: space-between;
-  margin-top: 15px;
+  margin-top: 0;
 }
 
-.rsvp-close {
-  align-self: flex-end;
-  border: none;
-  background: none;
-  font-size: 28px;
-  cursor: pointer;
+.wish-submit:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
-#rsvpStatus {
+.wish-status {
+  min-height: 22px;
+  color: var(--sage-dark);
   font-size: 12px;
-  color: var(--sage);
-  text-align: center;
+  line-height: 1.6;
+}
+
+/* Guestbook List */
+
+.wish-list-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 36px;
+  margin-bottom: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dce1dc;
+}
+
+.wish-list-heading h3 {
+  font: 400 clamp(28px, 5vw, 38px)/1.1 var(--serif);
+}
+
+.wish-list-heading span {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.wish-list {
+  display: grid;
+}
+
+.wish-card {
+  padding: 10px 0;
+  border-bottom: 1px solid #e1e5e1;
+}
+
+.wish-card h4 {
+  margin-bottom: 4px;
+  color: var(--sage-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wish-card p {
+  margin-top: 7px;
+  margin-bottom: 5px;
+  color: #4f5951;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wish-card .wish-date {
+  display: block;
+  margin-top: 4px;
+  color: #929a93;
+  font-size: 10px;
+}
+
+.wish-empty {
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Mobile */
+
+@media (max-width: 699px) {
+  .guestbook-section {
+    padding: 70px 22px;
+  }
+
+  .guestbook-section h2 {
+    font-size: 44px;
+  }
+
+  .guestbook-intro {
+    font-size: 12px;
+  }
+
+  .wish-list-heading {
+    margin-top: 30px;
+  }
+}
+
+/* GUESTBOOK — COMPACT SPACING */
+
+.wish-card {
+  padding: 8px 0 !important;
+}
+
+.wish-card h4 {
+  margin: 0 0 4px !important;
+  line-height: 1.3;
+}
+
+.wish-card .wish-attendance {
+  margin: 0 0 6px !important;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.wish-card p {
+  margin: 0 0 5px !important;
+  line-height: 1.4 !important;
+}
+
+.wish-card .wish-date {
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
+.wish-list-heading {
+  margin-top: 28px !important;
+  padding-bottom: 12px !important;
+}
+
+.wish-card {
+  border-bottom: 1px solid #e1e5e1;
 }

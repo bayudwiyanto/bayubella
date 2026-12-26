@@ -1,3 +1,4 @@
+
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = "https://wzydlhnqzbkcfkqwlkys.supabase.co";
@@ -11,14 +12,17 @@ const supabase = createClient(
 export function initGuestbook(guestName) {
   const form = document.getElementById('wishForm');
   const nameInput = document.getElementById('wishName');
+  const attendanceInput = document.getElementById('wishAttendance');
   const messageInput = document.getElementById('wishMessage');
   const submitButton = document.getElementById('wishSubmit');
   const status = document.getElementById('wishStatus');
   const list = document.getElementById('wishList');
   const count = document.getElementById('wishCount');
 
-  if (!form || !nameInput || !messageInput ||
-      !submitButton || !status || !list || !count) return;
+  if (
+    !form || !nameInput || !attendanceInput || !messageInput ||
+    !submitButton || !status || !list || !count
+  ) return;
 
   if (guestName && guestName !== 'Tamu Undangan') {
     nameInput.value = guestName;
@@ -58,6 +62,14 @@ export function initGuestbook(guestName) {
         font-size: 12px;
         white-space: nowrap;
       }
+
+      .wish-attendance {
+        display: inline-block;
+        margin: 8px 0 4px;
+        color: #3c5042;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
     `;
 
     document.head.append(style);
@@ -75,7 +87,10 @@ export function initGuestbook(guestName) {
     pagination = document.createElement('nav');
     pagination.id = 'wishPagination';
     pagination.className = 'wish-pagination';
-    pagination.setAttribute('aria-label', 'Navigasi halaman ucapan');
+    pagination.setAttribute(
+      'aria-label',
+      'Navigasi halaman ucapan'
+    );
 
     list.insertAdjacentElement('afterend', pagination);
   }
@@ -114,7 +129,8 @@ export function initGuestbook(guestName) {
 
     const pageInfo = document.createElement('span');
     pageInfo.className = 'wish-page-info';
-    pageInfo.textContent = `Halaman ${currentPage} dari ${totalPages}`;
+    pageInfo.textContent =
+      `Halaman ${currentPage} dari ${totalPages}`;
     pageInfo.setAttribute('aria-live', 'polite');
 
     const next = document.createElement('button');
@@ -143,11 +159,16 @@ export function initGuestbook(guestName) {
       const from = (currentPage - 1) * PAGE_SIZE;
       const to = from + PAGE_SIZE - 1;
 
-      const { data, error, count: total } = await supabase
+      const {
+        data,
+        error,
+        count: total
+      } = await supabase
         .from('wedding_wishes')
-        .select('id, name, message, created_at', {
-          count: 'exact'
-        })
+        .select(
+          'id, name, attendance, message, created_at',
+          { count: 'exact' }
+        )
         .order('created_at', { ascending: false })
         .range(from, to);
 
@@ -201,6 +222,23 @@ export function initGuestbook(guestName) {
       const message = document.createElement('p');
       message.textContent = wish.message;
 
+      card.append(author);
+
+      // Older entries may have no attendance value
+      if (wish.attendance) {
+        const attendance = document.createElement('span');
+        attendance.className = 'wish-attendance';
+
+        attendance.textContent =
+          wish.attendance === 'Hadir'
+            ? '✓ Akan hadir'
+            : 'Tidak dapat hadir';
+
+        card.append(attendance);
+      }
+
+      card.append(message);
+
       const date = document.createElement('time');
       date.className = 'wish-date';
 
@@ -217,20 +255,31 @@ export function initGuestbook(guestName) {
         }).format(timestamp);
       }
 
-      card.append(author, message, date);
+      card.append(date);
       list.append(card);
     });
   }
 
-  // Submit new wish
+  // Submit new wish and attendance
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const name = nameInput.value.trim();
+    const attendance = attendanceInput.value;
     const message = messageInput.value.trim();
 
     if (name.length < 2 || message.length < 2) {
-      status.textContent = 'Nama dan ucapan minimal 2 karakter.';
+      status.textContent =
+        'Nama dan ucapan minimal 2 karakter.';
+      return;
+    }
+
+    if (
+      !['Hadir', 'Tidak dapat hadir'].includes(attendance)
+    ) {
+      status.textContent =
+        'Silakan pilih konfirmasi kehadiran.';
+      attendanceInput.focus();
       return;
     }
 
@@ -243,16 +292,18 @@ export function initGuestbook(guestName) {
         .from('wedding_wishes')
         .insert({
           name,
+          attendance,
           message
         });
 
       if (error) throw error;
 
       messageInput.value = '';
+      attendanceInput.value = '';
       currentPage = 1;
 
       status.textContent =
-        'Terima kasih! Ucapan kamu berhasil dikirim.';
+        'Terima kasih! Konfirmasi kehadiran dan ucapan kamu berhasil dikirim.';
 
       await loadWishes();
 

@@ -8,7 +8,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script type="module" src="rsvp.js"></script>
   
 
   <link
@@ -356,11 +355,11 @@
 
 
       <div class="gallery-grid">
-  <button class="gallery-item" type="button" data-gallery-index="0" aria-label="Lihat foto 1"><img src="assets/images/gallery/G1.jpg" alt="Bayu dan Bella — momen 1" loading="lazy" decoding="async"></button>
+  <button class="gallery-item" type="button" data-gallery-index="0" aria-label="Lihat foto 1"><img src="assets/images/gallery/G5.jpg" alt="Bayu dan Bella — momen 1" loading="lazy" decoding="async"></button>
   <button class="gallery-item" type="button" data-gallery-index="1" aria-label="Lihat foto 2"><img src="assets/images/gallery/G2.jpg" alt="Bayu dan Bella — momen 2" loading="lazy" decoding="async"></button>
   <button class="gallery-item" type="button" data-gallery-index="2" aria-label="Lihat foto 3"><img src="assets/images/gallery/G3.jpg" alt="Bayu dan Bella — momen 3" loading="lazy" decoding="async"></button>
   <button class="gallery-item" type="button" data-gallery-index="3" aria-label="Lihat foto 4"><img src="assets/images/gallery/G4.jpg" alt="Bayu dan Bella — momen 4" loading="lazy" decoding="async"></button>
-  <button class="gallery-item" type="button" data-gallery-index="4" aria-label="Lihat foto 5"><img src="assets/images/gallery/G5.jpg" alt="Bayu dan Bella — momen 5" loading="lazy" decoding="async"></button>
+  <button class="gallery-item" type="button" data-gallery-index="4" aria-label="Lihat foto 5"><img src="assets/images/gallery/G1.jpg" alt="Bayu dan Bella — momen 5" loading="lazy" decoding="async"></button>
   <button class="gallery-item" type="button" data-gallery-index="5" aria-label="Lihat foto 6"><img src="assets/images/gallery/G6.jpg" alt="Bayu dan Bella — momen 6" loading="lazy" decoding="async"></button>
   <button class="gallery-item" type="button" data-gallery-index="6" aria-label="Lihat foto 7"><img src="assets/images/gallery/G7.jpg" alt="Bayu dan Bella — momen 7" loading="lazy" decoding="async"></button>
   <button class="gallery-item" type="button" data-gallery-index="7" aria-label="Lihat foto 8"><img src="assets/images/gallery/G8.jpg" alt="Bayu dan Bella — momen 8" loading="lazy" decoding="async"></button>
@@ -390,7 +389,7 @@
     </section>
 
 
-    <!-- GIFT + RSVP -->
+    <!-- WEDDING GIFT -->
     <section class="closing">
 
       <div class="gift">
@@ -409,13 +408,12 @@
           you may use the details below.
         </p>
 
-
         <div class="bank-card">
 
           <span>Mandiri</span>
 
           <strong id="accountNumber">
-            1370017565058 
+            1370017565058
           </strong>
 
           <p>a.n. Bella Chintya V</p>
@@ -428,37 +426,8 @@
 
       </div>
 
-
-      <div class="rsvp">
-
-        <div class="rsvp-image"></div>
-
-        <div class="rsvp-content">
-
-          <p class="micro">RSVP</p>
-
-          <h2>
-            We hope to see
-            <em>you there.</em>
-          </h2>
-
-          <p>
-            Silakan konfirmasi kehadiran Anda melalui tombol di bawah ini. Kami sangat menantikan kehadiran Anda di hari bahagia kami.
-          </p>
-
-          <button id="rsvpButton" type="button" class="dark-button">
-  Konfirmasi Kehadiran
-  <span>↗</span>
-</button>
-
-
-        </div>
-
-      </div>
-
     </section>
 
-    
 
     <!-- GUESTBOOK / LEAVE A WISH -->
     <section class="guestbook-section" id="guestbook" aria-labelledby="guestbookTitle">
@@ -470,6 +439,13 @@
         <form id="wishForm" class="wish-form">
           <label for="wishName">Nama</label>
           <input id="wishName" name="name" type="text" maxlength="60" placeholder="Nama kamu" autocomplete="name" required>
+
+          <label for="wishAttendance">Konfirmasi Kehadiran</label>
+          <select id="wishAttendance" name="attendance" required>
+            <option value="">Pilih konfirmasi kehadiran</option>
+            <option value="Hadir">Ya, saya akan hadir</option>
+            <option value="Tidak dapat hadir">Maaf, tidak dapat hadir</option>
+          </select>
 
           <label for="wishMessage">Ucapan</label>
           <textarea id="wishMessage" name="message" rows="4" maxlength="1000" placeholder="Tuliskan doa dan ucapan..." required></textarea>
@@ -503,7 +479,7 @@
       <p>14 · 03 · 2027</p>
 
       <p class="credit">
-        Made with ❤️ by Bayu Dwiyanto
+        Made with ❤️ by Bayu
       </p>
 
     </footer>

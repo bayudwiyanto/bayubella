@@ -7,5 +7,5 @@ import { initGuestbook } from './guestbook.js';
 const guestName = getGuestName();
 renderGuestName(guestName);
 initCountdown();
-initInvitation(guestName);
+initInvitation();
 initGuestbook(guestName);

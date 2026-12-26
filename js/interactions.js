@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 
-export function initInvitation(guestName) {
+export function initInvitation() {
   const cover = document.getElementById('cover');
   const main = document.getElementById('main');
   const music = document.getElementById('music');
@@ -51,11 +51,4 @@ export function initInvitation(guestName) {
     }
   });
 
-  const whatsapp = `https://wa.me/${CONFIG.whatsappNumber}`;
-  const rsvpMessage = `Halo Bayu & Bella, saya ${guestName} ingin melakukan RSVP untuk acara pernikahan pada 14 Maret 2027.`;
-  const wishMessage = `Halo Bayu & Bella, saya ${guestName} ingin memberikan ucapan untuk kalian. Semoga pernikahan kalian dipenuhi kebahagiaan dan keberkahan.`;
-  const rsvpButton = document.getElementById('rsvpButton');
-  const wishButton = document.getElementById('wishButton');
-  if (rsvpButton) rsvpButton.href = `${whatsapp}?text=${encodeURIComponent(rsvpMessage)}`;
-  if (wishButton) wishButton.href = `${whatsapp}?text=${encodeURIComponent(wishMessage)}`;
 }
